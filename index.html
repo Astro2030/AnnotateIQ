@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnnotateIQ | Quality Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2>AnnotateIQ</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Projects</a>
+                <a href="#">Data Validation</a>
+                <a href="#">Quality Reports</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h1>Quality Dashboard</h1>
+                <p>Welcome to AnnotateIQ</p>
+            </header>
+
+            <section class="upload-section">
+                <h2>Upload Annotation Data</h2>
+
+                <p>Select a CSV file containing annotation records.</p>
+
+                <input
+                    type="file"
+                    id="annotationFile"
+                    accept=".csv"
+                >
+            </section>
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Records</h3>
+                    <p id="totalRecords">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Errors Detected</h3>
+                    <p id="errorsDetected">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Quality Score</h3>
+                    <p id="qualityScore">0%</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Valid Records</h3>
+                    <p id="validRecords">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Invalid Records</h3>
+                    <p id="invalidRecords">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Error Rate</h3>
+                    <p id="errorRate">0%</p>
+                </div>
+
+            </section>
+
+            <section class="activity">
+                <h2>Validation Activity</h2>
+
+                <p id="activityMessage">
+                    No validation activity yet.
+                </p>
+
+                <button id="validateButton">
+                    Run Quality Check
+                </button>
+            </section>
+
+            <section class="error-report">
+
+                <h2>Annotation Error Report</h2>
+
+                <button id="downloadReportButton" class="download-button">
+                    Download Error Report
+                </button>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>CSV Row</th>
+                            <th>Recording ID</th>
+                            <th>Issue Description</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="errorTableBody">
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.5.3/papaparse.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
